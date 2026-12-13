@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="ISP Billing Software by Hassan Kazmi — Pakistani ISP owners ke liye clients, bills, payments aur WhatsApp reminders, ek hi software mein. 3-day free trial download karein.">
+<link rel="icon" href="data:,">
+<title>ISP Billing Software — Register Khatam, Software Batayega</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050b08; --bg2:#08120d; --panel:#0b1711; --panel2:#0e1f16;
+  --line:rgba(74,222,128,.16); --line2:rgba(255,255,255,.08);
+  --text:#f2f7f3; --muted:#a7b8ac; --dim:#7d8f83;
+  --green:#22c55e; --green2:#4ade80; --green-dark:#052e16;
+  --gold:#f5c451; --red:#f87171; --amber:#fbbf24;
+  --radius:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip;max-width:100%;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+h1,h2,h3,.display{font-family:"Archivo",system-ui,sans-serif;line-height:1.12;letter-spacing:-.02em}
+a{color:inherit}
+img,svg{display:block}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+@media(max-width:560px){.wrap{width:calc(100% - 32px)}}
+
+/* ---------- Nav ---------- */
+.nav{position:sticky;top:0;z-index:50;background:rgba(5,11,8,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line2)}
+.nav-in{display:flex;align-items:center;gap:18px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-family:"Archivo",sans-serif;font-weight:800;font-size:1.02rem;letter-spacing:-.01em;min-height:44px}
+.brand small{display:block;font-family:"Plus Jakarta Sans",sans-serif;font-weight:600;font-size:.68rem;color:var(--dim);letter-spacing:.08em;text-transform:uppercase}
+.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(145deg,#16a34a,#052e16);border:1px solid rgba(74,222,128,.45);display:grid;place-items:center;flex:none;box-shadow:0 8px 24px rgba(34,197,94,.25)}
+.nav-links{display:flex;gap:4px;margin-left:auto}
+.nav-links a{text-decoration:none;color:var(--muted);font-weight:600;font-size:.92rem;padding:10px 13px;border-radius:10px;min-height:44px;display:flex;align-items:center}
+.nav-links a:hover{color:#fff;background:rgba(255,255,255,.05)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;font-weight:800;border-radius:14px;padding:14px 24px;min-height:52px;font-size:1rem;border:1px solid transparent;transition:transform .15s ease,background .15s ease,border-color .15s ease;text-align:center}
+.btn:active{transform:scale(.98)}
+.btn-green{background:linear-gradient(180deg,#2ee06f,#16a34a);color:#04150a;box-shadow:0 12px 32px rgba(34,197,94,.32),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn-green:hover{background:linear-gradient(180deg,#4ade80,#22c55e)}
+.btn-ghost{background:rgba(255,255,255,.04);color:#fff;border-color:rgba(255,255,255,.16)}
+.btn-ghost:hover{border-color:rgba(74,222,128,.5);background:rgba(34,197,94,.08)}
+.btn-nav{padding:10px 18px;min-height:44px;font-size:.92rem;border-radius:12px}
+@media(max-width:820px){.nav-links{display:none}.btn-nav{margin-left:auto}}
+@media(max-width:420px){.brand small{display:none}.brand{font-size:.94rem}.btn-nav{padding:10px 14px}}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;padding:64px 0 72px;background:
+  radial-gradient(900px 480px at 85% -10%,rgba(34,197,94,.20),transparent 60%),
+  radial-gradient(700px 420px at -10% 30%,rgba(34,197,94,.10),transparent 60%),
+  linear-gradient(180deg,var(--bg2),var(--bg))}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:52px;align-items:center}
+.badge{display:inline-flex;max-width:100%;flex-wrap:wrap;align-items:center;gap:8px;background:rgba(34,197,94,.10);border:1px solid rgba(74,222,128,.35);color:var(--green2);font-weight:700;font-size:.82rem;padding:7px 14px;border-radius:999px}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:var(--green2);box-shadow:0 0 0 4px rgba(74,222,128,.18)}
+.hero h1{font-size:clamp(2.35rem,5.4vw,3.9rem);font-weight:900;margin:22px 0 0}
+.hero h1 .hl{color:var(--green2)}
+.hero h1 .gold{color:var(--gold)}
+.hero-sub{color:var(--muted);font-size:clamp(1.02rem,1.6vw,1.16rem);margin:20px 0 0;max-width:34rem}
+.hero-sub strong{color:#fff}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.hero-cta .btn{flex:1 1 230px;padding:16px 22px;font-size:1.02rem}
+.hero-note{color:var(--dim);font-size:.88rem;margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.hero-note span{display:inline-flex;align-items:center;gap:6px}
+.trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:44px}
+.trust div{border:1px solid var(--line2);background:rgba(255,255,255,.025);border-radius:16px;padding:16px}
+.trust b{font-family:"Archivo",sans-serif;font-size:1.02rem;display:block}
+.trust span{color:var(--dim);font-size:.84rem}
+@media(max-width:980px){.hero-grid{grid-template-columns:minmax(0,1fr);gap:44px}.hero{padding:44px 0 56px}}
+@media(max-width:640px){.trust{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.badge{font-size:.76rem;padding:7px 11px}.hero-cta .btn{flex-basis:100%}}
+
+/* Dashboard mock */
+.mock{position:relative}
+.mock-glow{position:absolute;inset:8% 0 0 8%;background:radial-gradient(closest-side,rgba(34,197,94,.28),transparent);filter:blur(30px);pointer-events:none}
+.window{position:relative;background:linear-gradient(180deg,#0d1b13,#08120d);border:1px solid rgba(74,222,128,.28);border-radius:22px;box-shadow:0 40px 80px rgba(0,0,0,.55);overflow:hidden}
+.win-bar{display:flex;align-items:center;gap:8px;padding:13px 16px;border-bottom:1px solid var(--line2);background:rgba(255,255,255,.02)}
+.win-bar i{width:11px;height:11px;border-radius:50%;background:#2a3a30}
+.win-bar i:first-child{background:#f87171}.win-bar i:nth-child(2){background:#fbbf24}.win-bar i:nth-child(3){background:#22c55e}
+.win-bar span{margin-left:8px;color:var(--dim);font-size:.82rem;font-weight:600}
+.win-body{padding:20px}
+.win-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.win-head b{font-family:"Archivo",sans-serif;font-size:1.05rem}
+.win-head span{color:var(--dim);font-size:.82rem}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.chip{border-radius:14px;padding:14px;border:1px solid var(--line2);background:rgba(255,255,255,.025)}
+.chip small{display:block;font-size:.72rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+.chip b{font-family:"Archivo",sans-serif;font-size:1.06rem;display:block;margin-top:3px}
+.chip.paid small{color:var(--green2)} .chip.unpaid small{color:var(--amber)} .chip.over small{color:var(--red)}
+.bar{height:7px;border-radius:99px;background:rgba(255,255,255,.08);margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px}
+.rows{margin-top:16px;border:1px solid var(--line2);border-radius:14px;overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;padding:13px 14px;background:rgba(255,255,255,.015)}
+.row + .row{border-top:1px solid var(--line2)}
+.tick{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;flex:none;font-size:.8rem;font-weight:900}
+.tick.yes{background:rgba(34,197,94,.18);color:var(--green2);border:1px solid rgba(74,222,128,.4)}
+.tick.no{background:rgba(251,191,36,.12);color:var(--amber);border:1px solid rgba(251,191,36,.35)}
+.tick.late{background:rgba(248,113,113,.12);color:var(--red);border:1px solid rgba(248,113,113,.35)}
+.row .who{flex:1;min-width:0}
+.row .who b{display:block;font-size:.93rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .who span{color:var(--dim);font-size:.8rem}
+.pill{flex:none;font-size:.72rem;font-weight:800;padding:5px 10px;border-radius:999px;letter-spacing:.03em}
+.pill.paid{background:rgba(34,197,94,.16);color:var(--green2)}
+.pill.unpaid{background:rgba(251,191,36,.14);color:var(--amber)}
+.pill.over{background:rgba(248,113,113,.14);color:var(--red)}
+.win-foot{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.win-foot span{flex:1 1 140px;text-align:center;font-size:.84rem;font-weight:700;padding:11px;border-radius:12px;border:1px solid var(--line2);background:rgba(255,255,255,.025);color:var(--muted)}
+.win-foot span:first-child{background:rgba(34,197,94,.14);border-color:rgba(74,222,128,.4);color:var(--green2)}
+.mock-cap{text-align:center;color:var(--dim);font-size:.82rem;margin-top:14px}
+
+/* ---------- Sections ---------- */
+section{padding:76px 0}
+.sec-head{max-width:44rem;margin-bottom:42px}
+.sec-head.center{margin-inline:auto;text-align:center}
+.kicker{color:var(--green2);font-weight:800;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
+.sec-head h2{font-size:clamp(1.85rem,3.6vw,2.6rem);font-weight:800;margin:12px 0 0}
+.sec-head p{color:var(--muted);margin:14px 0 0;font-size:1.05rem}
+@media(max-width:640px){section{padding:56px 0}}
+
+/* Pain strip */
+.pains{background:var(--bg2);border-block:1px solid var(--line2);padding:0}
+.pains-in{display:grid;grid-template-columns:repeat(3,1fr)}
+.pain{padding:30px 28px}
+.pain + .pain{border-left:1px solid var(--line2)}
+.pain b{font-family:"Archivo",sans-serif;font-size:1.08rem;display:block}
+.pain p{color:var(--muted);margin:8px 0 0;font-size:.95rem}
+.pain .fix{color:var(--green2);font-weight:700}
+@media(max-width:820px){.pains-in{grid-template-columns:1fr}.pain + .pain{border-left:0;border-top:1px solid var(--line2)}}
+
+/* Features */
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feat{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line2);border-radius:var(--radius);padding:26px;transition:border-color .15s ease,transform .15s ease}
+.feat:hover{border-color:rgba(74,222,128,.4);transform:translateY(-3px)}
+.feat .ic{width:48px;height:48px;border-radius:14px;background:rgba(34,197,94,.12);border:1px solid rgba(74,222,128,.3);display:grid;place-items:center;color:var(--green2);margin-bottom:16px}
+.feat h3{font-size:1.1rem;font-weight:700;margin:0}
+.feat p{color:var(--muted);font-size:.94rem;margin:9px 0 0}
+@media(max-width:980px){.feat-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.feat-grid{grid-template-columns:1fr}}
+
+/* Steps */
+.steps-sec{background:var(--bg2);border-block:1px solid var(--line2)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:step}
+.step{position:relative;background:var(--panel);border:1px solid var(--line2);border-radius:var(--radius);padding:30px 26px}
+.step .num{font-family:"Archivo",sans-serif;font-weight:900;font-size:2.6rem;color:transparent;-webkit-text-stroke:1.5px rgba(74,222,128,.65);line-height:1}
+.step h3{font-size:1.18rem;margin:16px 0 0}
+.step p{color:var(--muted);margin:9px 0 0;font-size:.96rem}
+@media(max-width:820px){.steps{grid-template-columns:1fr}}
+
+/* Comparison */
+.compare{border:1px solid var(--line2);border-radius:22px;overflow:hidden;background:var(--panel)}
+.cmp-row{display:grid;grid-template-columns:1.2fr 1fr 1fr}
+.cmp-row > div{padding:18px 22px}
+.cmp-row + .cmp-row{border-top:1px solid var(--line2)}
+.cmp-head{background:rgba(255,255,255,.03);font-family:"Archivo",sans-serif;font-weight:800}
+.cmp-head .ours{color:var(--green2)}
+.cmp-row .label{color:var(--muted);font-weight:600}
+.cmp-row .theirs{color:#c9a7a7}
+.cmp-row .ours{color:#d9f7e3;font-weight:700;background:rgba(34,197,94,.05)}
+.cmp-note{color:var(--dim);font-size:.9rem;margin-top:16px;text-align:center}
+@media(max-width:680px){
+  .cmp-row{grid-template-columns:1fr 1fr}
+  .cmp-row .label{grid-column:1 / -1;padding-bottom:2px;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em}
+  .cmp-head .label{display:none}
+  .cmp-row > div{padding:14px 16px}
+}
+
+/* Pricing */
+.price-sec{background:radial-gradient(800px 420px at 50% 0%,rgba(34,197,94,.13),transparent 65%),var(--bg2);border-block:1px solid var(--line2)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.plan{position:relative;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line2);border-radius:24px;padding:32px 28px;display:flex;flex-direction:column}
+.plan.hot{border-color:rgba(74,222,128,.55);box-shadow:0 24px 60px rgba(34,197,94,.16)}
+.plan .tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(180deg,#2ee06f,#16a34a);color:#04150a;font-weight:900;font-size:.78rem;letter-spacing:.05em;padding:7px 16px;border-radius:999px;white-space:nowrap}
+.plan h3{font-size:1.15rem;margin:0}
+.plan .for{color:var(--dim);font-size:.9rem;margin:6px 0 0}
+.price{font-family:"Archivo",sans-serif;font-weight:900;font-size:2.5rem;margin:22px 0 0;letter-spacing:-.03em}
+.price small{font-size:.95rem;font-weight:700;color:var(--muted);letter-spacing:0}
+.price .rs{font-size:1.15rem;color:var(--green2);vertical-align:.55em;margin-right:2px}
+.plan ul{list-style:none;margin:24px 0 28px;padding:0;display:grid;gap:11px;color:var(--muted);font-size:.95rem;flex:1}
+.plan li{display:flex;gap:10px;align-items:flex-start}
+.plan li svg{flex:none;margin-top:4px;color:var(--green2)}
+.plan .btn{width:100%}
+@media(max-width:980px){.plans{grid-template-columns:1fr;max-width:480px;margin-inline:auto}.plan.hot{order:-1;margin-top:14px}}
+
+/* FAQ */
+.faq{max-width:820px;margin-inline:auto;display:grid;gap:12px}
+details{background:var(--panel);border:1px solid var(--line2);border-radius:16px;overflow:hidden}
+details[open]{border-color:rgba(74,222,128,.35)}
+summary{cursor:pointer;list-style:none;padding:19px 22px;font-weight:700;font-size:1.02rem;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px}
+summary::-webkit-details-marker{display:none}
+summary .plus{flex:none;width:30px;height:30px;border-radius:9px;background:rgba(34,197,94,.12);color:var(--green2);display:grid;place-items:center;font-weight:900;transition:transform .2s ease}
+details[open] summary .plus{transform:rotate(45deg)}
+details p{margin:0;padding:0 22px 20px;color:var(--muted);font-size:.97rem}
+
+/* Final CTA */
+.final{padding:0 0 84px}
+.final-box{position:relative;text-align:center;background:radial-gradient(600px 300px at 50% -20%,rgba(34,197,94,.28),transparent 70%),linear-gradient(180deg,#0e2417,#08120d);border:1px solid rgba(74,222,128,.4);border-radius:28px;padding:56px 28px}
+.final-box h2{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:900;margin:0}
+.final-box p{color:var(--muted);max-width:36rem;margin:16px auto 0}
+.final-cta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:32px}
+.final-cta .btn{flex:0 1 300px;padding:16px 24px}
+
+/* Footer */
+footer{border-top:1px solid var(--line2);background:var(--bg2);padding:52px 0 110px}
+.foot{display:flex;flex-wrap:wrap;gap:36px;justify-content:space-between}
+.foot .who{max-width:22rem}
+.foot .who p{color:var(--muted);font-size:.94rem;margin:14px 0 0}
+.foot h4{font-family:"Archivo",sans-serif;margin:0 0 14px;font-size:.95rem;letter-spacing:.04em}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.foot ul a{color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;gap:9px;padding:7px 0;min-height:36px;font-size:.95rem}
+.foot ul a:hover{color:var(--green2)}
+.copy{border-top:1px solid var(--line2);margin-top:40px;padding-top:22px;color:var(--dim);font-size:.88rem;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+
+/* Sticky WhatsApp */
+.wa-float{position:fixed;right:18px;z-index:60;display:inline-flex;align-items:center;gap:10px;background:#22c55e;color:#04150a;font-weight:900;text-decoration:none;padding:14px 20px;border-radius:999px;min-height:56px;box-shadow:0 16px 40px rgba(34,197,94,.4);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.wa-float:hover{background:#4ade80}
+@media(max-width:560px){.wa-float{right:14px;padding:14px 17px}.wa-float span{display:none}.wa-float{width:58px;height:58px;justify-content:center;padding:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.feat,.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="ISP Billing Software">
+      <span class="logo" aria-hidden="true">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2" stroke-linejoin="round"/></svg>
+      </span>
+      <span>ISP Billing Software<small>by Hassan Kazmi</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Page sections">
+      <a href="#features">Features</a>
+      <a href="#how">Tareeqa</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-green btn-nav" href="https://raw.githubusercontent.com/hassankazmi67/isp-billing-updates/main/ISP-Billing-Setup-1.1.1.exe">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 20h16"/></svg>
+      Free Trial
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge"><span class="dot"></span> Version 1.1.1 &middot; Windows &middot; 3-Day Free Trial</span>
+        <h1>Kis ne bill diya?<br>Kis ne <span class="hl">nahi diya?</span><br><span class="gold">Register khatam</span> — software batayega.</h1>
+        <p class="hero-sub">Pakistani ISP owners ke liye bana hua billing software. Clients, monthly bills, payments, overdue aur WhatsApp reminders — <strong>sab kuch ek hi jagah</strong>, bina register, bina monthly fee ke.</p>
+        <div class="hero-cta">
+          <a class="btn btn-green" href="https://raw.githubusercontent.com/hassankazmi67/isp-billing-updates/main/ISP-Billing-Setup-1.1.1.exe">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 20h16"/></svg>
+            Download Free Trial
+          </a>
+          <a class="btn btn-ghost" href="https://wa.me/923075661944?text=Assalam-o-Alaikum%2C%20I%20want%20to%20buy%20ISP%20Billing%20Software%20license" target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2Zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.23 3.7 8.23 8.24 0 4.55-3.69 8.24-8.23 8.24Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.73-.66-1.23-1.47-1.38-1.72-.14-.24-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28Z"/></svg>
+            WhatsApp par Buy Karein
+          </a>
+        </div>
+        <div class="hero-note">
+          <span>✓ Card ki zaroorat nahi</span>
+          <span>✓ 3 din full trial</span>
+          <span>✓ One-time payment, monthly fee nahi</span>
+        </div>
+        <div class="trust">
+          <div><b>One-Time</b><span>Ek dafa payment, hamesha ke liye</span></div>
+          <div><b>Auto-Update</b><span>Naya version software khud batayega</span></div>
+          <div><b>WhatsApp</b><span>Bill reminder ek click mein</span></div>
+          <div><b>Secure</b><span>Device-bound license, data aap ke PC par</span></div>
+        </div>
+      </div>
+
+      <div class="mock" aria-hidden="true">
+        <div class="mock-glow"></div>
+        <div class="window">
+          <div class="win-bar"><i></i><i></i><i></i><span>ISP Billing Software — Dashboard</span></div>
+          <div class="win-body">
+            <div class="win-head"><b>Is mahine ka hisaab</b><span>Paid &middot; Unpaid &middot; Overdue</span></div>
+            <div class="chips">
+              <div class="chip paid"><small>Paid</small><b>Bill mil gaya</b><div class="bar"><i style="width:78%;background:#22c55e"></i></div></div>
+              <div class="chip unpaid"><small>Unpaid</small><b>Baaki hai</b><div class="bar"><i style="width:42%;background:#fbbf24"></i></div></div>
+              <div class="chip over"><small>Overdue</small><b>Der ho gayi</b><div class="bar"><i style="width:24%;background:#f87171"></i></div></div>
+            </div>
+            <div class="rows">
+              <div class="row"><span class="tick yes">✓</span><div class="who"><b>Client — Package 10 Mbps</b><span>Payment tick lag gaya</span></div><span class="pill paid">PAID</span></div>
+              <div class="row"><span class="tick no">!</span><div class="who"><b>Client — Package 20 Mbps</b><span>Bill baaki hai, reminder bhejein</span></div><span class="pill unpaid">UNPAID</span></div>
+              <div class="row"><span class="tick late">✕</span><div class="who"><b>Client — Package 30 Mbps</b><span>Due date guzar gayi</span></div><span class="pill over">OVERDUE</span></div>
+            </div>
+            <div class="win-foot"><span>WhatsApp Reminder</span><span>PDF Report</span><span>Receipt Print</span></div>
+          </div>
+        </div>
+        <p class="mock-cap">Dashboard ka namoona — asal software download kar ke khud dekhein.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAIN POINTS -->
+  <div class="pains">
+    <div class="wrap pains-in">
+      <div class="pain"><b>Register mein dhundna parta hai?</b><p>Kon paid hai, kon reh gaya — <span class="fix">dashboard ek nazar mein bata deta hai.</span></p></div>
+      <div class="pain"><b>Overdue clients bhool jate hain?</b><p>Due date guzri to client khud overdue list mein — <span class="fix">WhatsApp reminder ek click mein.</span></p></div>
+      <div class="pain"><b>Seller commission ka hisaab mushkil?</b><p>Har seller ki sale aur commission <span class="fix">software khud calculate karta hai.</span></p></div>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Features</span>
+        <h2>ISP chalane ke liye jo chahiye, sab is mein hai</h2>
+        <p>Chhoti cable/net service ho ya bara ISP — roz ka billing kaam asaan, saaf aur mehfooz.</p>
+      </div>
+      <div class="feat-grid">
+        <article class="feat"><div class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div><h3>Paid / Unpaid / Overdue Dashboard</h3><p>Is mahine kis ne diya, kis ne nahi, kon overdue hai — sab ek screen par, rangon ke saath saaf nazar.</p></article>
+        <article class="feat"><div class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/></svg></div><h3>WhatsApp Bill Reminder</h3><p>Unpaid client ko ek click mein WhatsApp par bill reminder bhejein — number dhundne aur type karne ki tension khatam.</p></article>
+        <article class="feat"><div class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 20h16"/></svg></div><h3>Clients Auto Import</h3><p>Purani list Excel/CSV se import karein. Saikron clients ek ek kar ke likhne ki zaroorat nahi.</p></article>
+        <article class="feat"><div class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="m8.5 12.5 2.5 2.5 4.5-5.5"/></svg></div><h3>Payment Tick</h3><p>Bill milte hi tick lagayen — cash, JazzCash ya bank, tareeqa bhi note ho jata hai. Balance khud update.</p></article>
+        <article class="feat"><div class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 15.3c1.7.7 2.7 2.2 3 4.7"/></svg></div><h3>Seller Commission</h3><p>Har client kis seller ne laya, kitni sale hui, commission kitna bana — hisaab software ke zimme.</p></article>
+        <article class="feat"><div class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 15v2"/></svg></div><h3>Owner / Employee / Seller Login</h3><p>Har banday ka apna login. Employee ko utna hi access jitna aap dein — owner ka control poora.</p></article>
+        <article class="feat"><div class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg></div><h3>Area-Wise Report</h3><p>Kis area se kitni collection hui, kahan overdue zyada hai — area ke hisaab se report dekhein.</p></article>
+        <article class="feat"><div class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6Z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></div><h3>PDF Reports + Receipt Print</h3><p>Mahine ki report PDF mein export karein aur client ko payment receipt print kar ke dein.</p></article>
+        <article class="feat"><div class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/><path d="M8 8h8M8 12h5"/></svg></div><h3>Complaints Record</h3><p>Client ki complaint note karein, status track karein — koi shikayat bhoolne nahi payegi.</p></article>
+        <article class="feat"><div class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg></div><h3>Recycle Bin + Backup</h3><p>Galti se delete ho jaye to recycle bin se wapas. Data ka backup bhi bana sakte hain, sukoon ke saath.</p></article>
+        <article class="feat"><div class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 3v6h-6"/></svg></div><h3>Auto-Update</h3><p>Naya version aaye to software khud bata deta hai. Ek click mein update — data aur license mehfooz rehta hai.</p></article>
+        <article class="feat"><div class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5.5V11c0 5 3.4 8.7 8 11 4.6-2.3 8-6 8-11V5.5Z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></svg></div><h3>Device-Bound License</h3><p>License aap ke PC ke saath bandha hota hai. Software aap ka, data aap ke computer par — kisi aur ke haath nahi.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="steps-sec" id="how">
+    <div class="wrap">
+      <div class="sec-head center">
+        <span class="kicker">Tareeqa</span>
+        <h2>Sirf 3 steps mein shuru karein</h2>
+        <p>Pehle free mein check karein, pasand aaye to license lein. Koi jhanjhat nahi.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="num">01</div><h3>Download karein</h3><p>Upar wale button se setup download kar ke apne Windows PC par install karein. Sirf chand minute lagte hain.</p></div>
+        <div class="step"><div class="num">02</div><h3>3 din free trial</h3><p>Poora software 3 din free chalayen — clients dalen, bill banayen, reminder bhejein. Card ya payment pehle nahi.</p></div>
+        <div class="step"><div class="num">03</div><h3>WhatsApp par license</h3><p>Pasand aaye to WhatsApp par message karein. Payment ke baad license key mil jayegi, software hamesha ke liye aap ka.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARISON -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head center">
+        <span class="kicker">Hisaab Kitab</span>
+        <h2>Monthly fee wala software, ya ek dafa payment?</h2>
+        <p>Bazaar mein aksar billing software har mahine fee leta hai. Yahan ek dafa payment — phir koi monthly bill nahi.</p>
+      </div>
+      <div class="compare" role="table" aria-label="Monthly software aur ISP Billing Software ka muqabla">
+        <div class="cmp-row cmp-head"><div class="label">&nbsp;</div><div>Monthly Software</div><div class="ours">ISP Billing Software</div></div>
+        <div class="cmp-row"><div class="label">Qeemat</div><div class="theirs">Rs 2,000 – 3,500 har mahina</div><div class="ours">Ek dafa payment, bas</div></div>
+        <div class="cmp-row"><div class="label">Ek saal ka kharcha</div><div class="theirs">Rs 24,000 – 42,000</div><div class="ours">Launch offer mein Rs 19,999 total</div></div>
+        <div class="cmp-row"><div class="label">Teen saal ka kharcha</div><div class="theirs">Rs 72,000 – 126,000</div><div class="ours">Wohi ek dafa wali payment</div></div>
+        <div class="cmp-row"><div class="label">Fee na dein to?</div><div class="theirs">Software band ho sakta hai</div><div class="ours">License aap ka, software chalta rahega</div></div>
+        <div class="cmp-row"><div class="label">Data kahan hai?</div><div class="theirs">Aksar un ke server par</div><div class="ours">Aap ke apne PC par</div></div>
+      </div>
+      <p class="cmp-note">Monthly software ki qeematein bazaar ke aam rates (Rs 2,000–3,500/mahina) par mabni hain.</p>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="price-sec" id="pricing">
+    <div class="wrap">
+      <div class="sec-head center">
+        <span class="kicker">Pricing</span>
+        <h2>Ek dafa payment. Monthly fee khatam.</h2>
+        <p>Har plan mein 3-day free trial pehle — pasand aaye tab hi payment karein.</p>
+      </div>
+      <div class="plans">
+        <article class="plan hot">
+          <span class="tag">LAUNCH OFFER — SIRF PEHLE 10 CLIENTS</span>
+          <h3>Launch Offer</h3>
+          <p class="for">Shuru karne walon ke liye khaas qeemat</p>
+          <div class="price"><span class="rs">Rs</span>19,999 <small>one-time</small></div>
+          <ul>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>Sirf pehle 10 clients ke liye</li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>Paid / Unpaid / Overdue dashboard</li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>WhatsApp bill reminders</li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>PDF reports + receipt print</li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>Auto-update shamil</li>
+          </ul>
+          <a class="btn btn-green" href="https://wa.me/923075661944?text=Assalam-o-Alaikum%2C%20I%20want%20to%20buy%20ISP%20Billing%20Software%20license" target="_blank" rel="noopener">Launch Offer Lein — WhatsApp</a>
+        </article>
+
+        <article class="plan">
+          <h3>Standard</h3>
+          <p class="for">Chhote aur darmiyane ISP ke liye</p>
+          <div class="price"><span class="rs">Rs</span>29,999 <small>one-time</small></div>
+          <ul>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>500 clients tak</li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>Clients auto import</li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>Area-wise reports</li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>Complaints + recycle bin + backup</li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>Auto-update shamil</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://wa.me/923075661944?text=Assalam-o-Alaikum%2C%20I%20want%20to%20buy%20ISP%20Billing%20Software%20license" target="_blank" rel="noopener">Standard Lein — WhatsApp</a>
+        </article>
+
+        <article class="plan">
+          <h3>Pro</h3>
+          <p class="for">Bare ISP aur seller team ke liye</p>
+          <div class="price"><span class="rs">Rs</span>49,999 <small>one-time</small></div>
+          <ul>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>Unlimited clients</li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>Seller + commission system</li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>Owner / Employee / Seller logins</li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>Sab features shamil</li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>Auto-update shamil</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://wa.me/923075661944?text=Assalam-o-Alaikum%2C%20I%20want%20to%20buy%20ISP%20Billing%20Software%20license" target="_blank" rel="noopener">Pro Lein — WhatsApp</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head center">
+        <span class="kicker">FAQ</span>
+        <h2>Aksar pooche jane wale sawal</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Trial waqai free hai? Card to nahi chahiye?<span class="plus">+</span></summary>
+          <p>Ji, 3 din ka trial bilkul free hai aur card ki koi zaroorat nahi. Setup download karein, install karein aur poora software chala kar dekhein. Pasand aaye to license lein, warna koi payment nahi.</p>
+        </details>
+        <details>
+          <summary>Payment kaise karni hai?<span class="plus">+</span></summary>
+          <p>WhatsApp par message karein — JazzCash, Easypaisa ya bank transfer se payment ho jati hai. Payment ke baad license key WhatsApp par hi mil jati hai.</p>
+        </details>
+        <details>
+          <summary>Monthly fee hai ya ek dafa payment?<span class="plus">+</span></summary>
+          <p>Sirf ek dafa payment hai. Launch offer Rs 19,999 (pehle 10 clients), Standard Rs 29,999 aur Pro Rs 49,999 — is ke baad koi monthly fee nahi.</p>
+        </details>
+        <details>
+          <summary>Mera data kahan rehta hai? Mehfooz hai?<span class="plus">+</span></summary>
+          <p>Data aap ke apne PC par rehta hai, kisi bahir ke server par nahi. Backup bhi bana sakte hain aur galti se delete ho jaye to recycle bin se wapas mil jata hai.</p>
+        </details>
+        <details>
+          <summary>Purane clients ki list kaise dalun?<span class="plus">+</span></summary>
+          <p>Excel/CSV file se clients auto import ho jate hain. Register se ek ek client likhne ki mehnat nahi karni parti.</p>
+        </details>
+        <details>
+          <summary>Software update kaise hoga?<span class="plus">+</span></summary>
+          <p>Auto-update laga hua hai. Naya version aaye to software ke andar message show hota hai — ek click mein download aur install, data aur license mehfooz rehta hai.</p>
+        </details>
+        <details>
+          <summary>License ek PC par chalega ya zyada par?<span class="plus">+</span></summary>
+          <p>License device-bound hai, yani aap ke PC ke saath bandha hota hai. PC change karna ho to WhatsApp par rabta karein, rehnumai mil jayegi.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <div class="final">
+    <div class="wrap">
+      <div class="final-box">
+        <h2>Register band karein.<br>Aaj hi trial shuru karein.</h2>
+        <p>3 din free mein khud check karein ke kis ne bill diya aur kis ne nahi — software sab bata dega.</p>
+        <div class="final-cta">
+          <a class="btn btn-green" href="https://raw.githubusercontent.com/hassankazmi67/isp-billing-updates/main/ISP-Billing-Setup-1.1.1.exe">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 20h16"/></svg>
+            Download Free Trial
+          </a>
+          <a class="btn btn-ghost" href="https://wa.me/923075661944?text=Assalam-o-Alaikum%2C%20I%20want%20to%20buy%20ISP%20Billing%20Software%20license" target="_blank" rel="noopener">WhatsApp: 0307 5661944</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="who">
+        <a class="brand" href="#top">
+          <span class="logo" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2" stroke-linejoin="round"/></svg></span>
+          <span>ISP Billing Software<small>by Hassan Kazmi</small></span>
+        </a>
+        <p>Pakistani ISP owners ke liye banaya gaya billing software — Burewala, Pakistan se. Sawal ho ya license chahiye, WhatsApp par seedha rabta karein.</p>
+      </div>
+      <div>
+        <h4>Rabta</h4>
+        <ul>
+          <li><a href="https://wa.me/923075661944?text=Assalam-o-Alaikum%2C%20I%20want%20to%20buy%20ISP%20Billing%20Software%20license" target="_blank" rel="noopener">WhatsApp: 0307 5661944</a></li>
+          <li><a href="https://facebook.com/hassan.kazmi.7169" target="_blank" rel="noopener">facebook.com/hassan.kazmi.7169</a></li>
+          <li><a href="https://instagram.com/hassankazmi67" target="_blank" rel="noopener">Instagram: @hassankazmi67</a></li>
+          <li><a href="https://cartogeek.com" target="_blank" rel="noopener">cartogeek.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Software</h4>
+        <ul>
+          <li><a href="https://raw.githubusercontent.com/hassankazmi67/isp-billing-updates/main/ISP-Billing-Setup-1.1.1.exe">Download Free Trial (v1.1.1)</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 Hassan Kazmi — Burewala, Pakistan</span>
+      <span>ISP Billing Software v1.1.1 · Windows</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/923075661944?text=Assalam-o-Alaikum%2C%20I%20want%20to%20buy%20ISP%20Billing%20Software%20license" target="_blank" rel="noopener" aria-label="WhatsApp par rabta karein">
+  <svg width="27" height="27" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2Zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.23 3.7 8.23 8.24 0 4.55-3.69 8.24-8.23 8.24Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.73-.66-1.23-1.47-1.38-1.72-.14-.24-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28Z"/></svg>
+  <span>WhatsApp par Buy Karein</span>
+</a>
+
+<script>
+// FAQ: ek waqt mein sirf ek sawal khula rakhein
+(function(){
+  var items = document.querySelectorAll('.faq details');
+  items.forEach(function(d){
+    d.addEventListener('toggle', function(){
+      if(d.open){
+        items.forEach(function(o){ if(o !== d) o.open = false; });
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
